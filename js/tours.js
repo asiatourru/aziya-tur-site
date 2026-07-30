@@ -5,10 +5,10 @@ const CONTACTS = {
 
 const SITE = {
   name: 'АЗИЯ ТУР',
-  url: 'https://asia-tour.ru',
+  url: 'https://asiatour.ru',
   city: 'Нячанг, Вьетнам',
   phone: '+66 38 123 4567',
-  email: 'info@asia-tour.ru'
+  email: 'info@asiatour.ru'
 };
 
 function getTourImage(slug, fallback) {
