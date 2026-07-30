@@ -22,7 +22,7 @@ async function loadCMS() {
     if (typeof TOURS !== 'undefined') {
       CMS_DATA = {
         version: 1,
-        admin: { password: 'aziatour' },
+        admin: { password: '0000' },
         contacts: typeof CONTACTS !== 'undefined' ? CONTACTS : {},
         site: typeof SITE !== 'undefined' ? SITE : {},
         pages: window.PAGE_CONTENT || null,
