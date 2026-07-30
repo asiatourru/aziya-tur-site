@@ -17,20 +17,45 @@ function initHeader() {
 function initMobileMenu() {
   const burger = document.querySelector('.burger');
   const nav = document.querySelector('.nav');
+  const backdrop = document.querySelector('.nav-backdrop');
+  const closeBtn = document.querySelector('.nav__close');
   if (!burger || !nav) return;
 
+  const setMenuOpen = (open) => {
+    burger.classList.toggle('active', open);
+    nav.classList.toggle('open', open);
+    backdrop?.classList.toggle('open', open);
+    document.body.classList.toggle('menu-open', open);
+    burger.setAttribute('aria-expanded', String(open));
+
+    const isMobile = window.matchMedia('(max-width: 768px)').matches;
+    if (isMobile) {
+      nav.setAttribute('aria-hidden', String(!open));
+      backdrop?.setAttribute('aria-hidden', String(!open));
+    } else {
+      nav.removeAttribute('aria-hidden');
+      backdrop?.setAttribute('aria-hidden', 'true');
+    }
+  };
+
+  setMenuOpen(false);
+
+  const closeMenu = () => setMenuOpen(false);
+  const openMenu = () => setMenuOpen(true);
+
   burger.addEventListener('click', () => {
-    burger.classList.toggle('active');
-    nav.classList.toggle('open');
-    document.body.style.overflow = nav.classList.contains('open') ? 'hidden' : '';
+    nav.classList.contains('open') ? closeMenu() : openMenu();
   });
 
-  nav.querySelectorAll('.nav__link').forEach(link => {
-    link.addEventListener('click', () => {
-      burger.classList.remove('active');
-      nav.classList.remove('open');
-      document.body.style.overflow = '';
-    });
+  closeBtn?.addEventListener('click', closeMenu);
+  backdrop?.addEventListener('click', closeMenu);
+
+  nav.querySelectorAll('.nav__link, .nav__actions a').forEach(link => {
+    link.addEventListener('click', closeMenu);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && nav.classList.contains('open')) closeMenu();
   });
 }
 

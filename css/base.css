@@ -25,6 +25,10 @@ body.has-mobile-bar {
   padding-bottom: var(--mobile-bar-height);
 }
 
+body.menu-open {
+  overflow: hidden;
+}
+
 body::before,
 body::after {
   content: '';

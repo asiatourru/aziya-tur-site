@@ -11,9 +11,11 @@
 
   --glass-bg: rgba(255, 255, 255, 0.55);
   --glass-bg-strong: rgba(255, 255, 255, 0.72);
+  --glass-menu-bg: rgba(255, 255, 255, 0.9);
   --glass-border: rgba(255, 255, 255, 0.35);
   --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
   --glass-blur: blur(20px) saturate(180%);
+  --menu-transition: 0.45s cubic-bezier(0.32, 0.72, 0, 1);
 
   --font-system: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', 'Inter', sans-serif;
 
