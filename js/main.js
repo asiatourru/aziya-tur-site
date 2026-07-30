@@ -3,6 +3,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initMobileMenu();
   initScrollAnimations();
   setActiveNavLink();
+  initContactLinks();
 });
 
 function initHeader() {
@@ -70,4 +71,19 @@ function initImageFallback(img, fallback) {
   img.addEventListener('error', () => {
     if (img.src !== fallback) img.src = fallback;
   }, { once: true });
+}
+
+function initContactLinks() {
+  if (typeof getWhatsAppLink !== 'function' || typeof getTelegramLink !== 'function') return;
+
+  document.querySelectorAll('[data-contact]').forEach(el => {
+    const type = el.dataset.contact;
+    const message = el.dataset.message || DEFAULT_BOOKING_MESSAGE;
+
+    if (type === 'whatsapp') {
+      el.href = getWhatsAppLink(message);
+    } else if (type === 'telegram') {
+      el.href = getTelegramLink(message);
+    }
+  });
 }

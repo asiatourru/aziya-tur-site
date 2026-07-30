@@ -333,11 +333,24 @@ const TOURS = {
   }
 };
 
+const DEFAULT_BOOKING_MESSAGE = 'Здравствуйте! Интересуют экскурсии АЗИЯ ТУР из Нячанга.';
+
+function getWhatsAppLink(message) {
+  const params = new URLSearchParams({ phone: CONTACTS.whatsapp });
+  if (message) params.set('text', message);
+  return `https://api.whatsapp.com/send?${params.toString()}`;
+}
+
+function getTelegramLink(message) {
+  const base = `https://t.me/${CONTACTS.telegram}`;
+  return message ? `${base}?text=${encodeURIComponent(message)}` : base;
+}
+
 function getBookingLinks(tour) {
-  const message = encodeURIComponent(`Здравствуйте! Хочу забронировать тур: ${tour.title}`);
+  const message = `Здравствуйте! Хочу забронировать тур: ${tour.title}`;
   return {
-    whatsapp: `https://wa.me/${CONTACTS.whatsapp}?text=${message}`,
-    telegram: `https://t.me/${CONTACTS.telegram}?text=${message}`
+    whatsapp: getWhatsAppLink(message),
+    telegram: getTelegramLink(message)
   };
 }
 
