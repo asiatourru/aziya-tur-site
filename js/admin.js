@@ -71,11 +71,12 @@ function renderPagesForm(data) {
   form.innerHTML = `
     <div class="admin-card glass">
       <h2>Главная — Hero</h2>
-      <div class="admin-field">
-        <label>Фоновое изображение (URL)</label>
-        <input type="url" name="heroBackground" value="${esc(home.heroBackground)}">
-        <img class="admin-preview" src="${esc(home.heroBackground)}" alt="">
-      </div>
+      ${renderImageField({
+        label: 'Фоновое изображение',
+        name: 'heroBackground',
+        value: home.heroBackground,
+        hint: 'Загрузите файл или вставьте ссылку. Для публикации на GitHub используйте «Скачать ZIP».'
+      })}
       <div class="admin-field">
         <label>Заголовок</label>
         <input type="text" name="heroTitle" value="${esc(home.heroTitle)}">
@@ -143,9 +144,7 @@ function renderPagesForm(data) {
     </div>
   `;
 
-  form.querySelector('[name=heroBackground]')?.addEventListener('input', (e) => {
-    form.querySelector('.admin-preview').src = e.target.value;
-  });
+  initImageFields(form);
 }
 
 function renderToursList(data) {
@@ -156,7 +155,7 @@ function renderToursList(data) {
   const tours = Object.values(data.tours);
   list.innerHTML = tours.map(t => `
     <button type="button" class="admin-tour-item" data-slug="${t.slug}">
-      <img src="${esc(t.imageFallback || t.image)}" alt="">
+      <img src="${esc(ImageStore.resolveImageRef(t.imageFallback || t.image) || t.imageFallback || t.image)}" alt="">
       <div class="admin-tour-item__info">
         <strong>${esc(t.title)}</strong>
         <span>${esc(t.price)} · ${esc(t.badge)}</span>
@@ -212,22 +211,31 @@ function renderTourEditor(tour, container) {
           <input type="text" id="tour_priceDetails" value="${esc(tour.priceDetails)}">
         </div>
       </div>
-      <div class="admin-field">
-        <label>Изображение (URL)</label>
-        <input type="url" id="tour_image" value="${esc(tour.image)}">
-        <img class="admin-preview" id="tour_preview" src="${esc(tour.image)}" alt="">
-      </div>
-      <div class="admin-field">
-        <label>Запасное изображение (URL)</label>
-        <input type="url" id="tour_imageFallback" value="${esc(tour.imageFallback)}">
-      </div>
+      ${renderImageField({
+        label: 'Обложка тура',
+        name: 'tour_image',
+        id: 'tour_image',
+        value: tour.image,
+        hint: 'Показывается в карточке и в шапке страницы тура.'
+      })}
+      ${renderImageField({
+        label: 'Запасное изображение',
+        name: 'tour_imageFallback',
+        id: 'tour_imageFallback',
+        value: tour.imageFallback,
+        hint: 'Используется, если основная обложка недоступна.'
+      })}
+      ${renderGalleryField({
+        label: 'Галерея фото',
+        name: 'tour_gallery',
+        values: tour.gallery || [],
+        hint: 'Можно загрузить несколько фото. Кнопка ★ делает фото обложкой.'
+      })}
     </div>
   `;
 
   container.dataset.slug = tour.slug;
-  document.getElementById('tour_image')?.addEventListener('input', (e) => {
-    document.getElementById('tour_preview').src = e.target.value;
-  });
+  initImageFields(container);
 }
 
 function collectPagesData(form) {
@@ -246,6 +254,7 @@ function collectPagesData(form) {
 }
 
 function collectTourData(slug) {
+  const editor = document.getElementById('tourEditor');
   return {
     slug,
     title: document.getElementById('tour_title')?.value || '',
@@ -255,7 +264,8 @@ function collectTourData(slug) {
     price: document.getElementById('tour_price')?.value || '',
     priceDetails: document.getElementById('tour_priceDetails')?.value || '',
     image: document.getElementById('tour_image')?.value || '',
-    imageFallback: document.getElementById('tour_imageFallback')?.value || ''
+    imageFallback: document.getElementById('tour_imageFallback')?.value || '',
+    gallery: readGalleryValue(editor, 'tour_gallery')
   };
 }
 
@@ -276,7 +286,11 @@ function initDashboardActions(data) {
     showToast('Сохранено! Изменения видны на сайте в этом браузере.');
   });
 
-  document.getElementById('exportBtn')?.addEventListener('click', () => {
+  document.getElementById('exportBtn')?.addEventListener('click', async () => {
+    await exportSitePackage({ ...data });
+  });
+
+  document.getElementById('exportJsonBtn')?.addEventListener('click', () => {
     const pagesForm = document.getElementById('pagesForm');
     data.pages = collectPagesData(pagesForm);
     const editor = document.getElementById('tourEditor');
@@ -298,9 +312,10 @@ function initDashboardActions(data) {
     location.reload();
   });
 
-  document.getElementById('resetBtn')?.addEventListener('click', () => {
-    if (!confirm('Сбросить локальные изменения и вернуть данные с сервера?')) return;
+  document.getElementById('resetBtn')?.addEventListener('click', async () => {
+    if (!confirm('Сбросить локальные изменения и удалить загруженные фото из этого браузера?')) return;
     clearCMSStorage();
+    if (window.ImageStore) await ImageStore.clearStoredImages();
     location.reload();
   });
 }

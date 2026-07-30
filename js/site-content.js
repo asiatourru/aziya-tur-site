@@ -8,7 +8,7 @@ function applyPageContent() {
   const home = pages.home;
   const hero = document.querySelector('.hero');
   if (hero && home.heroBackground) {
-    hero.style.backgroundImage = `url('${home.heroBackground}')`;
+    hero.style.backgroundImage = `url('${resolveImageRef(home.heroBackground)}')`;
   }
 
   setText('.hero__glass h1', home.heroTitle);

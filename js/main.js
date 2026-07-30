@@ -19,7 +19,7 @@ function renderHomeTourCards() {
 
   container.innerHTML = tours.map(tour => {
     const cover = getTourCover(tour);
-    const fallback = tour.imageFallback || tour.image;
+    const fallback = resolveImageRef(tour.imageFallback || tour.image);
     return `
       <a href="tour.html?slug=${tour.slug}" class="tour-card glass fade-in">
         <div class="tour-card__image">

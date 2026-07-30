@@ -40,6 +40,10 @@ async function loadCMS() {
 
   if (!CMS_DATA) return;
 
+  if (window.ImageStore) {
+    await ImageStore.preloadCMSImages(CMS_DATA);
+  }
+
   applyCMSGlobals(CMS_DATA);
   document.dispatchEvent(new CustomEvent('cms:ready', { detail: CMS_DATA }));
 }

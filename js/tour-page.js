@@ -40,6 +40,41 @@ function initTourPage() {
   initRouteScroll();
   initMobileBookingBar();
   initTourAnimations();
+  initTourGallery();
+}
+
+function renderTourGallery(tour) {
+  const gallery = (tour.gallery || []).filter(Boolean);
+  if (!gallery.length) return '';
+
+  const items = gallery.map((ref, index) => {
+    const src = resolveImageRef(ref);
+    return `
+      <button type="button" class="tour-gallery__item" data-index="${index}">
+        <img src="${src}" alt="${tour.title} — фото ${index + 1}" loading="lazy">
+      </button>`;
+  }).join('');
+
+  return `
+    <div class="tour-block glass fade-in tour-gallery-block">
+      <h2>Фото</h2>
+      <div class="tour-gallery">${items}</div>
+    </div>`;
+}
+
+function initTourGallery() {
+  const items = document.querySelectorAll('.tour-gallery__item');
+  if (!items.length) return;
+
+  items.forEach((item) => {
+    item.addEventListener('click', () => {
+      items.forEach((el) => el.classList.remove('active'));
+      item.classList.add('active');
+      const hero = document.querySelector('.tour-hero');
+      const img = item.querySelector('img');
+      if (hero && img?.src) hero.style.backgroundImage = `url('${img.src}')`;
+    });
+  });
 }
 
 function updateMetaTags(tour) {
@@ -172,6 +207,8 @@ function renderTour(tour, links) {
               <h2>Описание</h2>
               <p>${tour.description}</p>
             </div>
+
+            ${renderTourGallery(tour)}
 
             <div class="tour-block glass fade-in">
               <h2>Программа по времени</h2>

@@ -355,7 +355,13 @@ function getBookingLinks(tour) {
 }
 
 function getTourCover(tour) {
-  return getTourImage(tour.slug, tour.imageFallback || tour.image);
+  const ref = tour.image || tour.imageFallback || getTourImage(tour.slug, tour.imageFallback || tour.image);
+  return typeof resolveImageRef === 'function' ? resolveImageRef(ref) : ref;
+}
+
+function resolveImageRef(ref) {
+  if (window.ImageStore) return ImageStore.resolveImageRef(ref);
+  return ref;
 }
 
 if (typeof module !== 'undefined') module.exports = { TOURS, CONTACTS, SITE };

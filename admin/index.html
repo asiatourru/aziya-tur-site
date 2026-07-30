@@ -33,7 +33,8 @@
       <h1>Панель управления</h1>
       <div class="admin-top__actions">
         <button type="button" id="saveBtn" class="btn btn--primary btn--sm">Сохранить</button>
-        <button type="button" id="exportBtn" class="btn btn--glass btn--sm">Скачать cms.json</button>
+        <button type="button" id="exportBtn" class="btn btn--glass btn--sm">Скачать ZIP</button>
+        <button type="button" id="exportJsonBtn" class="btn btn--glass btn--sm">cms.json</button>
         <button type="button" id="resetBtn" class="btn btn--glass btn--sm">Сбросить</button>
         <button type="button" id="logoutBtn" class="btn btn--glass btn--sm">Выйти</button>
       </div>
@@ -55,14 +56,18 @@
 
     <p style="margin-top:24px;font-size:0.8125rem;color:var(--color-text-muted);text-align:center">
       «Сохранить» — изменения сразу на сайте в этом браузере.<br>
-      «Скачать cms.json» — для публикации на GitHub (замените файл <code>data/cms.json</code>).
+      «Скачать ZIP» — cms.json + все загруженные фото для публикации на GitHub.<br>
+      Загруженные фото хранятся в браузере до экспорта или сброса.
     </p>
   </div>
 
   <div id="toast" class="admin-toast"></div>
 
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
   <script src="../js/tours.js"></script>
+  <script src="../js/image-store.js"></script>
   <script src="../js/cms-loader.js"></script>
+  <script src="../js/admin-images.js"></script>
   <script src="../js/admin.js"></script>
 </body>
 </html>

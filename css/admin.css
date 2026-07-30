@@ -247,6 +247,111 @@
   margin-top: 8px;
 }
 
+.admin-field-hint {
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+  margin: -4px 0 10px;
+  line-height: 1.45;
+}
+
+.admin-image-picker__preview {
+  width: 100%;
+  min-height: 160px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.04);
+  border: 1px dashed var(--glass-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.admin-image-picker__preview img {
+  width: 100%;
+  max-height: 220px;
+  object-fit: cover;
+  display: block;
+}
+
+.admin-image-picker__preview.is-empty span {
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+
+.admin-image-picker__actions {
+  display: flex;
+  gap: 10px;
+  margin: 12px 0;
+  flex-wrap: wrap;
+}
+
+.admin-image-upload {
+  cursor: pointer;
+}
+
+.admin-image-url-details {
+  margin-top: 8px;
+}
+
+.admin-image-url-details summary {
+  cursor: pointer;
+  color: var(--color-accent);
+  font-size: 0.8125rem;
+  margin-bottom: 8px;
+}
+
+.admin-gallery__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.admin-gallery__item {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+}
+
+.admin-gallery__item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.admin-gallery__item-actions {
+  position: absolute;
+  inset: auto 6px 6px 6px;
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.admin-gallery__item-actions button {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--color-primary);
+  font-size: 0.875rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.admin-gallery__cover {
+  color: #c99700;
+}
+
+.admin-gallery__add {
+  display: inline-flex;
+  cursor: pointer;
+}
+
 .admin-toast {
   position: fixed;
   bottom: 24px;
