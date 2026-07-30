@@ -2,8 +2,9 @@
 .header {
   position: fixed;
   top: 12px;
-  left: 20px;
-  right: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(var(--container-max), calc(100% - 32px));
   height: var(--header-height);
   z-index: 1000;
   border-radius: var(--radius-full);
@@ -26,6 +27,8 @@
   justify-content: space-between;
   height: 100%;
   padding: 0 8px 0 20px;
+  max-width: none;
+  width: 100%;
 }
 
 .header__logo {
@@ -98,8 +101,7 @@
 
 @media (max-width: 768px) {
   .header {
-    left: 12px;
-    right: 12px;
+    width: calc(100% - 24px);
   }
 
   .header__logo span {
@@ -222,7 +224,9 @@
 
 /* Tour cards */
 .tour-card {
-  display: block;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
   overflow: hidden;
   transition: transform var(--transition), box-shadow var(--transition);
 }
@@ -265,6 +269,9 @@
 
 .tour-card__body {
   padding: 24px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
 }
 
 .tour-card__title {
@@ -292,6 +299,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  margin-top: auto;
 }
 
 .tour-card__price {
@@ -350,8 +358,9 @@
 .footer__inner {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: flex-start;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
   gap: 32px;
   padding: 40px;
 }
@@ -366,11 +375,13 @@
   color: var(--color-text-muted);
   max-width: 280px;
   line-height: 1.6;
+  margin: 0 auto;
 }
 
 .footer__links {
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: 10px;
 }
 

@@ -152,6 +152,10 @@ h3 { font-size: clamp(1.125rem, 2.5vw, 1.375rem); }
 }
 
 @media (max-width: 600px) {
+  .container {
+    padding: 0 16px;
+  }
+
   .grid--2,
   .grid--3 {
     grid-template-columns: 1fr;

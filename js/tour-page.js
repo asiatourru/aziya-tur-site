@@ -127,6 +127,24 @@ function renderTour(tour, links) {
       <div class="route-card__title">${place}</div>
     </div>`).join('');
 
+  const bookingCard = `
+    <div class="tour-booking-card glass fade-in">
+      <div class="tour-booking-card__price">${tour.price}</div>
+      <p class="tour-booking-card__price-note">${tour.priceDetails}</p>
+      <div class="tour-booking-card__specs">
+        <div class="tour-spec"><span>Транспорт</span><strong>${tour.transport}</strong></div>
+        <div class="tour-spec"><span>Длительность</span><strong>${tour.duration}</strong></div>
+        <div class="tour-spec"><span>Группа</span><strong>${tour.participants}</strong></div>
+        <div class="tour-spec"><span>Дети</span><strong>${tour.children}</strong></div>
+        <div class="tour-spec"><span>Расписание</span><strong>${tour.schedule}</strong></div>
+        <div class="tour-spec"><span>Бронирование</span><strong>${tour.bookingMin}</strong></div>
+        <div class="tour-spec"><span>Встреча</span><strong>${tour.meeting}</strong></div>
+      </div>
+      <div class="tour-booking-card__actions tour-booking-card__actions--desktop">
+        ${renderBookingButtons(links, true)}
+      </div>
+    </div>`;
+
   return `
     <article>
       <section class="tour-hero">
@@ -143,8 +161,10 @@ function renderTour(tour, links) {
       </section>
 
       <section class="section tour-detail">
-        <div class="container tour-detail__grid">
-          <div class="tour-detail__main">
+        <div class="container">
+          <div class="tour-detail__inner">
+            ${bookingCard}
+
             <div class="tour-block glass fade-in">
               <h2>Описание</h2>
               <p>${tour.description}</p>
@@ -192,25 +212,6 @@ function renderTour(tour, links) {
               ${tour.documents ? `<p style="margin-top:16px;font-size:0.875rem;color:var(--color-text-muted)"><strong>Документы:</strong> ${tour.documents}</p>` : ''}
             </div>
           </div>
-
-          <aside class="tour-sidebar">
-            <div class="tour-booking-card glass fade-in">
-              <div class="tour-booking-card__price">${tour.price}</div>
-              <p class="tour-booking-card__price-note">${tour.priceDetails}</p>
-              <div class="tour-booking-card__specs">
-                <div class="tour-spec"><span>Транспорт</span><strong>${tour.transport}</strong></div>
-                <div class="tour-spec"><span>Длительность</span><strong>${tour.duration}</strong></div>
-                <div class="tour-spec"><span>Группа</span><strong>${tour.participants}</strong></div>
-                <div class="tour-spec"><span>Дети</span><strong>${tour.children}</strong></div>
-                <div class="tour-spec"><span>Расписание</span><strong>${tour.schedule}</strong></div>
-                <div class="tour-spec"><span>Бронирование</span><strong>${tour.bookingMin}</strong></div>
-                <div class="tour-spec"><span>Встреча</span><strong>${tour.meeting}</strong></div>
-              </div>
-              <div class="tour-booking-card__actions">
-                ${renderBookingButtons(links, true)}
-              </div>
-            </div>
-          </aside>
         </div>
       </section>
     </article>
