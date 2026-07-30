@@ -40,18 +40,46 @@ async function loadCMS() {
 
   if (!CMS_DATA) return;
 
-  if (window.ImageStore) {
-    await ImageStore.preloadCMSImages(CMS_DATA);
+  try {
+    if (window.ImageStore) {
+      await ImageStore.preloadCMSImages(CMS_DATA);
+    }
+  } catch (err) {
+    console.warn('CMS: image preload failed', err);
   }
 
   applyCMSGlobals(CMS_DATA);
   document.dispatchEvent(new CustomEvent('cms:ready', { detail: CMS_DATA }));
 }
 
+function bootCMSFallback() {
+  if (typeof TOURS === 'undefined') return;
+
+  CMS_DATA = CMS_DATA || {
+    version: 1,
+    admin: { password: '0000' },
+    contacts: typeof CONTACTS !== 'undefined' ? CONTACTS : {},
+    site: typeof SITE !== 'undefined' ? SITE : {},
+    pages: window.PAGE_CONTENT || null,
+    tours: TOURS
+  };
+
+  applyCMSGlobals(CMS_DATA);
+  document.dispatchEvent(new CustomEvent('cms:ready', { detail: CMS_DATA }));
+}
+
+loadCMS().catch((err) => {
+  console.error('CMS: load failed', err);
+  bootCMSFallback();
+});
+
 function mergeCMSData(base, local) {
-  const mergedTours = local.tours && Object.keys(local.tours).length
-    ? { ...base.tours, ...local.tours }
-    : base.tours;
+  const mergedTours = { ...(base.tours || {}) };
+  if (local.tours && Object.keys(local.tours).length) {
+    Object.entries(local.tours).forEach(([slug, tour]) => {
+      mergedTours[slug] = { ...(base.tours?.[slug] || {}), ...tour };
+    });
+  }
 
   return {
     ...base,
@@ -88,5 +116,3 @@ function getCMSData() {
 function clearCMSStorage() {
   localStorage.removeItem(CMS_STORAGE_KEY);
 }
-
-loadCMS();

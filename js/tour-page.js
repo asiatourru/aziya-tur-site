@@ -1,5 +1,13 @@
 document.addEventListener('cms:ready', initTourPage);
 document.addEventListener('cms:updated', initTourPage);
+document.addEventListener('DOMContentLoaded', () => {
+  setTimeout(() => {
+    const main = document.getElementById('tourContent');
+    if (main && !main.innerHTML.trim() && typeof TOURS !== 'undefined') {
+      initTourPage();
+    }
+  }, 0);
+});
 
 function initTourPage() {
   const params = new URLSearchParams(window.location.search);
@@ -7,40 +15,50 @@ function initTourPage() {
   const tour = slug && typeof TOURS !== 'undefined' ? TOURS[slug] : null;
   const main = document.getElementById('tourContent');
 
-  if (!tour || !main) {
-    if (main) {
-      main.innerHTML = `
-        <div class="container tour-not-found">
-          <h2>Тур не найден</h2>
-          <p>Запрашиваемая экскурсия не существует или была удалена.</p>
-          <a href="index.html" class="btn btn--primary">На главную</a>
-        </div>`;
-    }
+  if (!main) return;
+
+  if (!tour) {
+    main.innerHTML = `
+      <div class="container tour-not-found">
+        <h2>Тур не найден</h2>
+        <p>Запрашиваемая экскурсия не существует или была удалена.</p>
+        <a href="index.html" class="btn btn--primary">На главную</a>
+      </div>`;
     document.title = 'Тур не найден — АЗИЯ ТУР';
     return;
   }
 
-  document.title = `${tour.title} — АЗИЯ ТУР`;
-  updateMetaTags(tour);
-  injectJsonLd(tour);
+  try {
+    document.title = `${tour.title} — АЗИЯ ТУР`;
+    updateMetaTags(tour);
+    injectJsonLd(tour);
 
-  const links = getBookingLinks(tour);
-  main.innerHTML = renderTour(tour, links);
+    const links = getBookingLinks(tour);
+    main.innerHTML = renderTour(tour, links);
 
-  const heroImg = main.querySelector('.tour-hero');
-  if (heroImg) {
-    heroImg.style.backgroundImage = `url('${getTourCover(tour)}')`;
+    const heroImg = main.querySelector('.tour-hero');
+    if (heroImg) {
+      heroImg.style.backgroundImage = `url('${getTourCover(tour)}')`;
+    }
+
+    main.querySelectorAll('img[data-fallback]').forEach(img => {
+      initImageFallback(img, img.dataset.fallback);
+    });
+
+    initTimelineObserver();
+    initRouteScroll();
+    initMobileBookingBar();
+    initTourAnimations();
+    initTourGallery();
+  } catch (err) {
+    console.error('Tour page render failed', err);
+    main.innerHTML = `
+      <div class="container tour-not-found">
+        <h2>Не удалось загрузить тур</h2>
+        <p>Попробуйте обновить страницу или вернуться на главную.</p>
+        <a href="index.html#tours" class="btn btn--primary">К турам</a>
+      </div>`;
   }
-
-  main.querySelectorAll('img[data-fallback]').forEach(img => {
-    initImageFallback(img, img.dataset.fallback);
-  });
-
-  initTimelineObserver();
-  initRouteScroll();
-  initMobileBookingBar();
-  initTourAnimations();
-  initTourGallery();
 }
 
 function renderTourGallery(tour) {
@@ -118,7 +136,7 @@ function injectJsonLd(tour) {
     name: tour.title,
     description: tour.description,
     touristType: 'RU',
-    itinerary: tour.route.map(place => ({ '@type': 'Place', name: place })),
+    itinerary: (tour.route || []).map(place => ({ '@type': 'Place', name: place })),
     offers: {
       '@type': 'Offer',
       price: tour.price.replace(/[^\d]/g, '') || '0',
@@ -150,7 +168,14 @@ function renderBookingButtons(links, block = false) {
 }
 
 function renderTour(tour, links) {
-  const timelineHtml = tour.timeline.map(step => {
+  const timeline = tour.timeline || [];
+  const route = tour.route || [];
+  const places = tour.places || [];
+  const included = tour.included || [];
+  const notIncluded = tour.notIncluded || [];
+  const important = tour.important || [];
+
+  const timelineHtml = timeline.map(step => {
     const parsed = parseTimelineStep(step);
     return `
       <div class="timeline-step fade-in">
@@ -159,7 +184,7 @@ function renderTour(tour, links) {
       </div>`;
   }).join('');
 
-  const routeHtml = tour.route.map((place, i) => `
+  const routeHtml = route.map((place, i) => `
     <div class="route-card glass">
       <div class="route-card__num">${i + 1}</div>
       <div class="route-card__title">${place}</div>
@@ -229,25 +254,25 @@ function renderTour(tour, links) {
             <div class="tour-block glass fade-in">
               <h2>Что вы увидите</h2>
               <ul class="tour-places-list">
-                ${tour.places.map(p => `<li>${p}</li>`).join('')}
+                ${places.map(p => `<li>${p}</li>`).join('')}
               </ul>
             </div>
 
             <div class="included-grid fade-in">
               <div class="tour-block glass included-list">
                 <h3>Включено в стоимость</h3>
-                <ul>${tour.included.map(i => `<li>${i}</li>`).join('')}</ul>
+                <ul>${included.map(i => `<li>${i}</li>`).join('')}</ul>
               </div>
               <div class="tour-block glass included-list included-list--muted">
                 <h3>Не включено</h3>
-                <ul>${tour.notIncluded.map(i => `<li>${i}</li>`).join('')}</ul>
+                <ul>${notIncluded.map(i => `<li>${i}</li>`).join('')}</ul>
               </div>
             </div>
 
             <div class="tour-block glass fade-in">
               <h2>Важная информация</h2>
               <ul class="tour-places-list">
-                ${tour.important.map(i => `<li>${i}</li>`).join('')}
+                ${important.map(i => `<li>${i}</li>`).join('')}
               </ul>
               ${tour.documents ? `<p style="margin-top:16px;font-size:0.875rem;color:var(--color-text-muted)"><strong>Документы:</strong> ${tour.documents}</p>` : ''}
             </div>
