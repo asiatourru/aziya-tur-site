@@ -8,15 +8,13 @@ const CMS_JSON_PATH = (() => {
 let CMS_DATA = null;
 
 async function loadCMS() {
+  let serverData = null;
+
   try {
     const res = await fetch(CMS_JSON_PATH);
     if (!res.ok) throw new Error('CMS fetch failed');
-    CMS_DATA = await res.json();
-
-    const saved = localStorage.getItem(CMS_STORAGE_KEY);
-    if (saved) {
-      CMS_DATA = JSON.parse(saved);
-    }
+    serverData = await res.json();
+    CMS_DATA = serverData;
   } catch (err) {
     console.warn('CMS: using embedded fallback', err);
     if (typeof TOURS !== 'undefined') {
@@ -31,16 +29,44 @@ async function loadCMS() {
     }
   }
 
+  const saved = localStorage.getItem(CMS_STORAGE_KEY);
+  if (saved && CMS_DATA) {
+    try {
+      CMS_DATA = mergeCMSData(CMS_DATA, JSON.parse(saved));
+    } catch (err) {
+      console.warn('CMS: invalid localStorage data', err);
+    }
+  }
+
   if (!CMS_DATA) return;
 
   applyCMSGlobals(CMS_DATA);
   document.dispatchEvent(new CustomEvent('cms:ready', { detail: CMS_DATA }));
 }
 
+function mergeCMSData(base, local) {
+  const mergedTours = local.tours && Object.keys(local.tours).length
+    ? { ...base.tours, ...local.tours }
+    : base.tours;
+
+  return {
+    ...base,
+    ...local,
+    contacts: { ...base.contacts, ...local.contacts },
+    site: { ...base.site, ...local.site },
+    pages: {
+      ...base.pages,
+      ...local.pages,
+      home: { ...base.pages?.home, ...local.pages?.home }
+    },
+    tours: mergedTours
+  };
+}
+
 function applyCMSGlobals(data) {
   if (data.contacts) window.CONTACTS = data.contacts;
   if (data.site) window.SITE = data.site;
-  if (data.tours) window.TOURS = data.tours;
+  if (data.tours && Object.keys(data.tours).length) window.TOURS = data.tours;
   if (data.pages) window.PAGE_CONTENT = data.pages;
 }
 

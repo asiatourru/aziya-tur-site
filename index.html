@@ -38,6 +38,7 @@
 <body>
 
   <header class="header">
+    <div class="header__gloss" aria-hidden="true"></div>
     <a href="index.html" class="header__logo">
       <img src="assets/images/logo.png" alt="АЗИЯ ТУР" width="36" height="36">
       <span>АЗИЯ ТУР</span>
@@ -154,39 +155,5 @@
   <script src="js/cms-loader.js" defer></script>
   <script src="js/site-content.js" defer></script>
   <script src="js/main.js" defer></script>
-  <script defer>
-    function renderTourCards() {
-      const container = document.getElementById('tourCards');
-      if (!container || typeof TOURS === 'undefined') return;
-
-      container.innerHTML = Object.values(TOURS).map(tour => {
-        const cover = getTourCover(tour);
-        const fallback = tour.imageFallback || tour.image;
-        return `
-          <a href="tour.html?slug=${tour.slug}" class="tour-card glass fade-in">
-            <div class="tour-card__image">
-              <img src="${cover}" alt="${tour.title}" width="400" height="220" loading="lazy"
-                   data-fallback="${fallback}" onerror="if(this.dataset.fallback)this.src=this.dataset.fallback">
-              <span class="tour-card__badge">${tour.badge}</span>
-            </div>
-            <div class="tour-card__body">
-              <h3 class="tour-card__title">${tour.title}</h3>
-              <div class="tour-card__meta">
-                <span>${tour.duration}</span>
-                <span>${tour.participants}</span>
-              </div>
-              <p class="tour-card__desc">${tour.shortDescription}</p>
-              <div class="tour-card__footer">
-                <div class="tour-card__price">${tour.price}<span>${tour.slug === 'jeep-vietnam' ? ' / группа' : ' / чел'}</span></div>
-                <span class="tour-card__link">Подробнее →</span>
-              </div>
-            </div>
-          </a>`;
-      }).join('');
-    }
-
-    document.addEventListener('cms:ready', renderTourCards);
-    document.addEventListener('cms:updated', renderTourCards);
-  </script>
 </body>
 </html>

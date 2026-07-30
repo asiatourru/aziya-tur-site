@@ -21,6 +21,10 @@
   transition: top var(--transition), background var(--transition);
 }
 
+.header__gloss {
+  display: none;
+}
+
 .header.scrolled {
   top: 8px;
   background: var(--glass-bg-strong);
@@ -127,6 +131,96 @@
 }
 
 @media (max-width: 768px) {
+  body {
+    overflow-x: hidden;
+  }
+
+  .header.liquid-glass {
+    --liquid-progress: 0;
+    top: calc(12px * (1 - var(--liquid-progress)));
+    width: calc(100% - 24px * (1 - var(--liquid-progress)));
+    border-radius: calc(12px * (1 - var(--liquid-progress)));
+    background: rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.42);
+    box-shadow:
+      0 calc(4px + 10px * var(--liquid-progress))
+      calc(18px + 22px * var(--liquid-progress))
+      rgba(0, 0, 0, calc(0.06 + 0.12 * var(--liquid-progress)));
+    will-change: transform, backdrop-filter, border-radius;
+    overflow: hidden;
+    isolation: isolate;
+    transition:
+      background 0.35s var(--liquid-ease),
+      border-color 0.35s var(--liquid-ease);
+  }
+
+  .header.liquid-glass.scrolled {
+    top: calc(12px * (1 - var(--liquid-progress)));
+    background: rgba(255, 255, 255, calc(0.3 + 0.18 * var(--liquid-progress)));
+  }
+
+  .header.liquid-glass::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.55) 0%,
+      rgba(255, 255, 255, 0.12) 38%,
+      transparent 62%
+    );
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .header.liquid-glass .header__logo,
+  .header.liquid-glass .burger {
+    position: relative;
+    z-index: 1;
+  }
+
+  .header__gloss {
+    display: block;
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .header__gloss::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 42%;
+    height: 2px;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.98) 42%,
+      rgba(255, 255, 255, 0.65) 58%,
+      transparent 100%
+    );
+    transform: translateX(-120%);
+    opacity: 0;
+    will-change: transform, opacity;
+  }
+
+  .header__gloss.is-active::before {
+    animation: liquid-gloss var(--gloss-duration, 0.4s) var(--liquid-ease) forwards;
+  }
+
+  main {
+    transform: scale(var(--lens-scale, 1));
+    transform-origin: center top;
+    will-change: transform;
+  }
+
   .header {
     width: calc(100% - 24px);
   }
@@ -320,9 +414,38 @@
   }
 }
 
+@keyframes liquid-gloss {
+  0% {
+    transform: translateX(-120%);
+    opacity: 0;
+  }
+
+  12% {
+    opacity: 1;
+  }
+
+  88% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateX(320%);
+    opacity: 0;
+  }
+}
+
 @media (min-width: 769px) {
   .burger {
     display: none;
+  }
+
+  .header.liquid-glass::before,
+  .header__gloss {
+    display: none;
+  }
+
+  .header {
+    pointer-events: auto;
   }
 
   .nav {
@@ -333,16 +456,17 @@
     width: min(var(--container-max), calc(100% - 32px));
     height: var(--header-height);
     margin: 0 auto;
-    padding: 0 12px 0 140px;
+    padding: 0 12px 0 clamp(112px, 14vw, 168px);
     display: flex;
     align-items: center;
     justify-content: flex-end;
-    gap: 24px;
+    gap: clamp(12px, 2vw, 24px);
     background: transparent;
     transform: none;
     visibility: visible;
     pointer-events: none;
     z-index: 1001;
+    min-width: 0;
   }
 
   .header.scrolled ~ .nav {
@@ -350,8 +474,9 @@
   }
 
   .nav__mobile-top,
-  .nav__messengers {
-    display: none;
+  .nav__messengers,
+  .nav__close {
+    display: none !important;
   }
 
   .nav__list,
@@ -363,21 +488,27 @@
 
   .nav__list {
     flex-direction: row;
-    flex: 0;
+    flex: 0 1 auto;
+    flex-wrap: nowrap;
     padding: 0;
     justify-content: flex-end;
+    gap: clamp(12px, 2vw, 24px);
+    min-width: 0;
   }
 
   .nav__list li {
     opacity: 1;
     transform: none;
+    flex-shrink: 0;
   }
 
   .nav__link {
+    display: inline-block;
     font-size: 0.875rem;
     font-weight: 500;
     padding: 0;
     color: var(--color-text-muted);
+    white-space: nowrap;
   }
 
   .nav__actions {
@@ -385,6 +516,7 @@
     transform: none;
     flex-direction: row;
     width: auto;
+    flex-shrink: 0;
   }
 }
 
