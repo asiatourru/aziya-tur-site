@@ -1,13 +1,13 @@
 const CONTACTS = {
-  whatsapp: '668381234567',
-  telegram: 'asia_tour_nha'
+  whatsapp: '84833576339',
+  telegram: 'asiatour_ru'
 };
 
 const SITE = {
   name: 'АЗИЯ ТУР',
   url: 'https://asiatour.ru',
   city: 'Нячанг, Вьетнам',
-  phone: '+66 38 123 4567',
+  phone: '+84 8 3357 6339',
   email: 'info@asiatour.ru'
 };
 
