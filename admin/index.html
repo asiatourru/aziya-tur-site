@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Админка — АЗИЯ ТУР</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/glass.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+
+  <div id="loginScreen" class="admin-body">
+    <div class="admin-login glass fade-in visible">
+      <img src="../assets/images/logo.png" alt="АЗИЯ ТУР" class="admin-login__logo" width="56" height="56">
+      <h1>АЗИЯ ТУР</h1>
+      <p>Панель управления сайтом</p>
+      <form id="loginForm">
+        <input type="password" id="password" class="admin-glass-input" placeholder="Пароль" autocomplete="current-password" required>
+        <p id="loginError" class="admin-error"></p>
+        <button type="submit" class="btn btn--primary btn--block">Войти</button>
+      </form>
+      <p style="margin-top:20px;font-size:0.8125rem;color:var(--color-text-muted)">
+        <a href="../index.html" style="color:var(--color-accent)">← На сайт</a>
+      </p>
+    </div>
+  </div>
+
+  <div id="dashboard" class="admin-dashboard">
+    <div class="admin-top">
+      <h1>Панель управления</h1>
+      <div class="admin-top__actions">
+        <button type="button" id="saveBtn" class="btn btn--primary btn--sm">Сохранить</button>
+        <button type="button" id="exportBtn" class="btn btn--glass btn--sm">Скачать cms.json</button>
+        <button type="button" id="resetBtn" class="btn btn--glass btn--sm">Сбросить</button>
+        <button type="button" id="logoutBtn" class="btn btn--glass btn--sm">Выйти</button>
+      </div>
+    </div>
+
+    <div class="admin-tabs">
+      <button type="button" class="admin-tab active" data-panel="panelPages">Страницы</button>
+      <button type="button" class="admin-tab" data-panel="panelTours">Каталог туров</button>
+    </div>
+
+    <div id="panelPages" class="admin-panel active">
+      <form id="pagesForm" onsubmit="return false"></form>
+    </div>
+
+    <div id="panelTours" class="admin-panel">
+      <div class="admin-tour-list" id="tourList"></div>
+      <div id="tourEditor"></div>
+    </div>
+
+    <p style="margin-top:24px;font-size:0.8125rem;color:var(--color-text-muted);text-align:center">
+      «Сохранить» — изменения сразу на сайте в этом браузере.<br>
+      «Скачать cms.json» — для публикации на GitHub (замените файл <code>data/cms.json</code>).
+    </p>
+  </div>
+
+  <div id="toast" class="admin-toast"></div>
+
+  <script src="../js/tours.js"></script>
+  <script src="../js/cms-loader.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>

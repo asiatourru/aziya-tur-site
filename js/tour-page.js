@@ -1,4 +1,7 @@
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('cms:ready', initTourPage);
+document.addEventListener('cms:updated', initTourPage);
+
+function initTourPage() {
   const params = new URLSearchParams(window.location.search);
   const slug = params.get('slug');
   const tour = slug && typeof TOURS !== 'undefined' ? TOURS[slug] : null;
@@ -37,7 +40,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initRouteScroll();
   initMobileBookingBar();
   initTourAnimations();
-});
+}
 
 function updateMetaTags(tour) {
   const desc = tour.shortDescription;
